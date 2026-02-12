@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#0b1d3a;
+}
+
+/* FONDO */
+.background{
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url('https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3JtNTI0LWJnLTAwOC5qcGc.jpg')
+    center/cover no-repeat;
+  z-index:-2;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(11,29,58,0.35);
+  z-index:-1;
+}
+
+/* FLORES */
+.flowers{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 15% 20%, #ffd1dc55 0 18px, transparent 19px),
+    radial-gradient(circle at 80% 25%, #ffafcc55 0 22px, transparent 23px),
+    radial-gradient(circle at 30% 70%, #cdb4db55 0 20px, transparent 21px),
+    radial-gradient(circle at 70% 80%, #90dbf455 0 24px, transparent 25px);
+  animation: floatFlowers 60s ease-in-out infinite alternate;
+  z-index:-1;
+}
+
+@keyframes floatFlowers{
+  from{background-position:0 0,0 0,0 0,0 0;}
+  to{background-position:300px -200px,-400px 300px,200px 400px,-300px -300px;}
+}
+
+.screen{
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  color:white;
+}
+.active{display:flex;}
+
+h1{font-size:2.6rem;}
+
+.main-img{width:260px;margin:20px 0;}
+
+.buttons,.final-buttons{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+button{
+  padding:15px 30px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* BOTONES */
+.yes{
+  background:#1e90ff;
+  color:white;
+  transition:transform .3s ease;
+}
+
+.no{
+  background:#ffd166;
+  color:#222;
+  transition:all .2s ease;
+}
+
+.back{
+  background:#adb5bd;
+}
+
+/* CARTA */
+.letter{
+  position:relative;
+  background:rgba(255,255,255,0.15);
+  color:#222;
+  border-radius:20px;
+  padding:30px;
+  max-width:900px;
+  width:100%;
+  overflow:hidden;
+}
+
+.love-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0.45;
+  z-index:0;
+  pointer-events:none;
+}
+
+.letter-text{
+  position:relative;
+  z-index:2;
+  font-size:1.3rem;
+  background:rgba(255,255,255,0.6);
+  padding:20px;
+  border-radius:15px;
+}
+
+.letter-text p{
+  margin-bottom:1em;
+}
+
+.kiss-gif, .secret-gif{
+  visibility: hidden;
+  width:260px;
+  margin-top:20px;
+  z-index:2;
+  pointer-events:none;
+}
+
+.secret{
+  display:none;
+  font-size:1.6rem;
+  margin-top:20px;
+  z-index:2;
+}
+
+/* TEMBLOR */
+@keyframes shake{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(-5px,0)}
+  50%{transform:translate(5px,0)}
+  75%{transform:translate(-5px,0)}
+  100%{transform:translate(0,0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+<div class="flowers"></div>
+
+<!-- PANTALLA 1 -->
+<div id="screen1" class="screen active">
+  <h1>¿Quieres ser mi San Valentín? 💙🏹</h1>
+
+  <img src="https://th.bing.com/th/id/OIP.9rMZfCfF7o4m2KphoJPd5QHaHa?w=203&h=203&c=7&r=0&o=7&pid=1.7&rm=3" class="main-img">
+
+  <div class="buttons">
+    <button class="yes" id="yesBtn">Sí 💙</button>
+    <button class="no" id="noBtn">No 🙄</button>
+  </div>
+</div>
+
+<!-- PANTALLA 2 -->
+<div id="screen2" class="screen">
+  <h1>  🌌Bajo la noche estrellada🌌 </h1>
+    <p>Bajo la noche estrellada, tus ojos brillan, verdes esmeraldas que el cielo envidia, constelaciones vivas que me miran y me enseñan que el hogar también respira, salpicadas de pequeñas constelaciones que me hipnotizan, y me robas mi voz.</p>
+
+    <p>Tu cabello claro, fuego suave y dorado, naranja brillante como un amanecer lento, cae sobre tu piel de mármol sagrado, tallada por dioses, pulida por el tiempo y el viento.</p>
+
+    <p>La luna se asoma, celosa de tu fulgor, porque ni su luz alcanza tu belleza callada, y el firmamento, al verte, entiende el amor como lo pintó Van Gogh eterno, intenso, en llamas.</p>
+
+    <p>El viento susurra tu risa entre los pinos, y tu voz dulce me nombra sin hablar, me alimenta el alma, me marca el camino, me hace sentir fuerte, capaz, especial.</p>
+
+    <p>Ya eras la certeza que hoy elijo sin dudar, sin tabú. Me cuidas, me entiendes, me sostienes, me consientes cuando el mundo pesa de más, y en tus brazos todo miedo se detiene, porque contigo siempre hay paz.</p>
+
+    <p>Camino entre sombras y sueños divinos, buscando tus labios, mi brújula, mi fe, porque contigo quiero hacerme viejito, amarte lento, cuidarte, quedarme en tu ayer y tu después.</p>
+
+    <p>Que las estrellas guarden cada instante, cada suspiro, cada gesto, cada mirar, porque en esta noche infinita y fascinante solo tú y yo sabemos lo que es amar… y lo que es prometer hasta quedarse al final.</p>
+  </div>
+
+  <div class="final-buttons">
+    <button class="yes" id="loveBtn">Presiona aquí si me amas mucho 💙</button>
+    <button class="no" id="secretBtn">Sé tu secreto 👀</button>
+    <button class="back" id="backBtn">⬅ Regresar</button>
+  </div>
+
+  <!-- GIFs -->
+  <img src="https://media1.tenor.com/m/CGQOSjUZ6ggAAAAd/corazon-de-minion-minion.gif" id="kissGif" class="kiss-gif">
+  <div id="secretText" class="secret">Sé que hoy no te bañaste pero aun asi te amo mucho👀</div>
+  <img src="" id="secretGif" class="secret-gif">
+</div>
+
+<script>
+let yesScale = 1;
+let noScale = 1;
+
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const screen1 = document.getElementById('screen1');
+const screen2 = document.getElementById('screen2');
+
+function trollNo(){
+  const x = Math.random()*160 - 80;
+  const y = Math.random()*160 - 80;
+  noScale = Math.max(noScale - 0.05, 0.5);
+  noBtn.style.transform = `translate(${x}px,${y}px) scale(${noScale})`;
+  noBtn.style.animation = 'shake .25s';
+  setTimeout(()=>noBtn.style.animation='',250);
+}
+
+noBtn.addEventListener('mouseover', trollNo);
+noBtn.addEventListener('touchstart', (e)=>{
+  e.preventDefault();
+  trollNo();
+});
+
+noBtn.addEventListener('click', ()=>{
+  yesScale += 0.25;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  if(yesScale >= 2.6){
+    yesBtn.style.position='fixed';
+    yesBtn.style.inset='0';
+    yesBtn.style.fontSize='4rem';
+    yesBtn.style.borderRadius='0';
+    yesBtn.style.zIndex='10';
+  }
+});
+
+yesBtn.addEventListener('click', ()=>{
+  screen1.classList.remove('active');
+  screen2.classList.add('active');
+});
+
+document.getElementById('loveBtn').addEventListener('click', ()=>{
+  const gif = document.getElementById('kissGif');
+  gif.style.visibility = 'visible';
+});
+
+document.getElementById('secretBtn').addEventListener('click', ()=>{
+  const secretText = document.getElementById('secretText');
+  const secretGif = document.getElementById('secretGif');
+  secretText.style.display='block';
+  secretGif.src = "https://gifdb.com/images/high/sweet-personality-el-gato-meme-zvxvdfgp7mci6uo4.gif";
+  secretGif.style.visibility = 'visible';
+});
+
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  screen2.classList.remove('active');
+  screen1.classList.add('active');
+  document.getElementById('kissGif').style.visibility='hidden';
+  const secretGif = document.getElementById('secretGif');
+  secretGif.style.visibility='hidden';
+  document.getElementById('secretText').style.display='none';
+});
+</script>
+
+</body>
+</html>
